@@ -1,0 +1,345 @@
+body {
+    background-color: #030e05; /* พื้นหลังสีเข้ม */
+    margin: 0;
+    height: 100vh;
+ 
+    display: flex;
+    justify-content: center; /* ดอกไม้อยู่กลางแนวนอน */
+    align-items: center;    /* ดอกไม้อยู่กลางแนวตั้ง */
+    perspective: 2000px;
+    overflow: hidden; /* ซ่อน scrollbar ถ้ามี */
+}
+
+/* ไม่มี .garden แล้ว เพราะมีดอกเดียว */
+#peony-container {
+    position: relative;
+    transform-style: preserve-3d;
+    animation: floatEffect 5s ease-in-out infinite; /* ดอกไม้ลอยขึ้นลงช้าๆ */
+    
+}
+
+.flower {
+    position: absolute;
+    width: 250px; /* ทำให้ดอกใหญ่ขึ้น */
+    height: 250px;
+    transform-style: preserve-3d;
+    animation: rotateFlower 5s infinite linear; /* หมุนช้าลง */
+
+}
+
+
+/* กลีบโบตั๋น */
+.petal {
+    position: absolute;
+    width: 5000px; /* กลีบใหญ่ขึ้น */
+    height: 3000px;
+    transform: bottom center;
+   
+    background: linear-gradient(to top, #db0590, #d86c9e);
+    border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+    transform-origin: bottom center;
+    
+    left: 0%;
+    bottom: 0%;
+   transform: translateX(50%) rotateY(var(--angle)) rotateZ(var(--angle)) scale(0);
+   transform: translate(-40%) rotate(var(--angle)) rotateX('angle');
+ 
+    
+
+    will-change: transform;
+    box-shadow: inset 0 0 15px rgba(56, 7, 214, 0.3);
+
+    
+}
+
+.flower.puased{
+    animation-play-state: paused;
+}
+/* ชั้นใน: 12 กลีบ */
+.inner-layer {
+    width: 120px;
+    height: 220px;
+ filter: brightness(4.2);
+    
+    background: linear-gradient(to top, #a91647,#cc3d3d);
+    animation: bloomInner 4s ease-out forwards;
+
+
+ /*width: 90px;
+    height: 190px;
+    background: linear-gradient(to top, #d10959,#059bdb);
+
+    
+   
+    animation: bloomMiddle 4s ease-out forwards;
+    */
+
+}
+
+/* ชั้นกลาง: 12 กลีบ */
+.middle-layer {
+    width: 220px;
+    height: 340px;
+    filter: brightness(1.1);
+    
+    background: linear-gradient(to top, #1507e0,#630408);
+  box-shadow: #a91647;
+   
+    animation: bloomMiddle 9s ease-out forwards;
+}
+
+ /*ชั้นนอก: 12 กลีบ */
+.outer-layer {
+     width: 150px;
+    height: 290px;
+    filter: brightness(0.9);
+     background: linear-gradient(to top, #c208df,#a70513);
+    box-shadow: #cd0808;
+    animation: bloomOuter 8s ease-out forwards;
+}
+
+.inner1-layer{
+    width: 200;
+    height: 300;
+    background: linear-gradient(to top, #d83c3c, #6ae170);
+    animation: bloominner 6s ease out backwards;
+}
+
+.inner2-layer{
+
+    width: 200;
+    height: 320;
+    background: linear-gradient((to top, #8bd461, #a91647));
+}
+
+
+.little-layer {
+    width: 300px;
+   height:490px;
+   filter: brightness(1.2);
+    background: linear-gradient(to top, #44034e,#bd8888);
+   box-shadow: #cd0808;
+   animation: bloomLittle 8s ease-out forwards;
+}
+
+
+.malu-layer {
+    width: 250px;
+   height: 380px;
+   filter: brightness(1.2);
+    background: linear-gradient(to top, #830452,#960606);
+   box-shadow: #cd0808;
+   animation: bloomMalu 5s ease-out forwards;
+}
+
+/*
+
+.outer1-layer {
+     width: 150px;
+    height: 300px;
+    filter: brightness(1.2);
+     background: linear-gradient(to top, #6c731b,#0687bf);
+    
+    animation: bloomOuter 8s ease-out forwards;
+}
+
+.outer2-layer {
+     width: 150px;
+    height: 320px;
+    filter: brightness(1.2);
+     background: linear-gradient(to top, #d7e356,#267fa5);
+    
+    animation: bloomOuter 8s ease-out forwards;
+}
+
+.outer3-layer {
+     width: 150px;
+    height: 350px;
+    filter: brightness(1.2);
+     background: linear-gradient(to top, #d9ea20,#113341);
+    
+    animation: bloomOuter 8s ease-out forwards;
+}
+
+*/
+
+.center {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+    z-index: 10;
+}
+
+.stamen {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    height: var(--h); /* ความยาวที่สุ่มจาก JS */
+    background: linear-gradient(to top, #8bd461, #4ea6ee);
+    border-radius: 2px;
+    transform-origin: bottom-center;
+    
+    /* ดัดให้เกสรบานออกเป็นทรงพุ่ม */
+    transform: translateX(-50%) 
+               rotateY(var(--angle)) 
+               rotateX(var(--tilt)) 
+               translateZ(5px);
+               
+    animation: stamenSway 3s ease-in-out infinite alternate;
+}
+
+/* เพิ่มหัวเกสร (Anther) */
+.stamen::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -1px;
+    width: 5px;
+    height: 6px;
+    background: #edf1ed;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ef0e0e;
+}
+
+@keyframes stamenSway {
+    from { transform: translateX(-50%) rotateY(var(--angle)) rotateX(var(--tilt)) translateZ(5px); }
+    to { transform: translateX(-50%) rotateY(var(--angle)) rotateX(calc(var(--tilt) + 10deg)) translateZ(5px); }
+}
+
+
+/* เกสรกลาง (The Heart of Flower) */
+
+
+@keyframes rotateCenter {
+    to { transform: rotate(360deg); }
+}
+
+/* ไม่มีก้าน */
+/* .stem { display: none; } */ 
+
+@keyframes rotateFlower {
+    from { transform: rotateY(0d
+eg) rotateX(-15deg); }
+    to { transform: rotateY(360deg) rotateX(-15deg); }
+}
+
+/* อนิเมชันลอยขึ้นลง */
+@keyframes floatEffect {
+    0% { transform: translateY(0px) rotateY(0deg); }
+    50% { transform: translateY(-30px) rotateY(10deg); }
+    100% { transform: translateY(0px) rotateY(0deg); }
+}
+
+@keyframes bloomInner{
+    0%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(100deg) translateZ(0px); scale: 0;
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(40deg) translateZ(10px);
+        opacity: 1;
+
+    }
+
+}
+
+@keyframes bloomMiddle{
+    0%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(0deg) translateZ(0px); scale: 1;
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(-500deg) translateZ(-500px);  scale: 1;
+        opacity: 1;
+
+    }
+
+}
+
+@keyframes bloomOuter{
+    0%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(0deg) translateZ(0px);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(60deg) translateZ(10px); scale: 1;
+        opacity: 1;
+
+    }
+
+} 
+
+
+
+
+
+
+    @keyframes bloomLittle{
+        0%{
+            transform: translateX(-50%)   rotateY(var(--angle)) rotateX(0deg) translateZ(50px);
+            opacity: 0;
+        }
+        100%{
+            transform: translateX(-50%)   rotateY(var(--angle)) rotateX(200deg) translateZ(85px);
+            opacity: 1;
+    
+        }
+    
+    } 
+    
+    @keyframes bloomMalu{
+        0%{
+            transform: translateX(-50%)   rotateY(var(--angle)) rotateX(0deg) translateZ(0px);
+            opacity: 0;
+        }
+        100%{
+            transform: translateX(-50%)   rotateY(var(--angle)) rotateX(-450deg) translateZ(10px);
+            opacity: 1;
+    
+        }
+
+} 
+
+/*@keyframes bloomOuter1{
+    0%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(0deg) translateZ(0px);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(30deg) translateZ(30px);
+        opacity: 1;
+
+    }
+
+} 
+
+@keyframes bloomOute2{
+    0%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(0deg) translateZ(0px);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(60deg) translateZ(70px);
+        opacity: 1;
+
+    }
+
+} 
+
+@keyframes bloomOuter3{
+    0%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(0deg) translateZ(0px);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(-50%)   rotateY(var(--angle)) rotateX(120deg) translateZ(90px);
+        opacity: 1;
+
+    }
+
+} 
+    */
